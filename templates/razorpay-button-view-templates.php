@@ -140,7 +140,7 @@ class RZP_View_Subs_Button_Elementor_Templates
 
             $content = '<div class="button-items-detail">
                             <div class="row">
-                                <div class="col-sm-3">'.$payment_item['item']['name'].'</div>
+                                <div class="col-sm-3">'.esc_html($payment_item['item']['name']).'</div>
                                 <div class="col-sm-3">Plan Amount</div>
                                 <div class="col-sm-3">Billing Frequency</div>
                                 <div class="col-sm-3">Billing Cycles</div>
@@ -148,8 +148,8 @@ class RZP_View_Subs_Button_Elementor_Templates
                             <div class="row">
                                 <div class="col-sm-3"></div>
                                 <div class="col-sm-3"><span class="rzp-currency">₹ </span>'.(int) round($payment_item['item']['amount'] / 100).'</div>
-                                <div class="col-sm-3">Every '.$interval.' '.$period.'</div>
-                                <div class="col-sm-3">'.$payment_item['product_config']['subscription_details']['total_count'].'</div>
+                                <div class="col-sm-3">Every '.esc_html($interval).' '.esc_html($period).'</div>
+                                <div class="col-sm-3">'.esc_html($payment_item['product_config']['subscription_details']['total_count']).'</div>
                             </div>
                         </div>';
             $html_content_item = $html_content_item.$content;

@@ -131,13 +131,13 @@ class RZP_Subscription_Buttons_Elementor extends WP_List_Table
 
     function column_title($item) 
     {
-        $paged = (isset($_REQUEST['paged']) ? sanitize_text_field($_REQUEST['paged']):1);
+        $paged = (isset($_REQUEST['paged']) ? absint($_REQUEST['paged']) : 1);
 
         $actions = array(
-            'view'      => sprintf('<a href="?page=%s&btn=%s&paged=%s">View</a>','rzp_button_view_sub_elementor', $item['id'],$paged),
+            'view'      => sprintf('<a href="?page=%s&btn=%s&paged=%s">View</a>','rzp_button_view_sub_elementor', esc_attr($item['id']), esc_attr($paged)),
         );
 
-        return sprintf('%1$s %2$s', $item['title'], $this->row_actions($actions, $always_visible = true));
+        return sprintf('%1$s %2$s', esc_html($item['title']), $this->row_actions($actions, $always_visible = true));
     }
 
     /**
@@ -206,8 +206,8 @@ class RZP_Subscription_Buttons_Elementor extends WP_List_Table
             $message = $e->getMessage();
 
             wp_die('<div class="error notice">
-                    <p>RAZORPAY ERROR: Payment button fetch failed with the following message: '.$message.'</p>
-                 </div>'); 
+                    <p>RAZORPAY ERROR: Payment button fetch failed with the following message: '.esc_html($message).'</p>
+                 </div>');
         }
         if ($buttons) 
         {
